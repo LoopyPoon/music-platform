@@ -1,0 +1,14 @@
+services:
+  pm-catalog-service:
+    build: .
+    image: pm-catalog-service:local
+    container_name: pm-catalog-service
+    ports:
+      - "8082:8082"
+    networks:
+      - pm-net
+    restart: unless-stopped
+
+networks:
+  pm-net:
+    external: true

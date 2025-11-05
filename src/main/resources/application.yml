@@ -1,0 +1,10 @@
+spring:
+  profiles:
+    default: local
+  security:
+    oauth2:
+          resourceserver:
+            jwt:
+              issuer-uri: http://localhost:8081
+server:
+  port: 8082
