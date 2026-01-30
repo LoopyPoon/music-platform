@@ -1,4 +1,4 @@
-package com.pm.pmcatalogservice.web;
+package com.pm.catalogservice.web;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

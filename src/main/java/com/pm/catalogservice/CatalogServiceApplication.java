@@ -1,13 +1,13 @@
-package com.pm.pmcatalogservice;
+package com.pm.catalogservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class PmCatalogServiceApplication {
+public class CatalogServiceApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(PmCatalogServiceApplication.class, args);
+        SpringApplication.run(CatalogServiceApplication.class, args);
     }
 
 }

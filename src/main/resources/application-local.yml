@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5434/catalogdb
+    username: iholin
+    password: 3sotnibaksov
+    
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081
+
+# MinIO Configuration
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket:
+    tracks: pm-tracks
+    covers: pm-covers
+
+logging:
+  level:
+    com.pm: DEBUG
+    org.springframework.security: DEBUG
