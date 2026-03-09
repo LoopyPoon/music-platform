@@ -1,0 +1,242 @@
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100%;
+  background: var(--color-bg-base);
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-sm);
+  gap: var(--spacing-sm);
+}
+
+.logo {
+  padding: var(--spacing-md);
+}
+
+.logoIcon {
+  width: 32px;
+  height: 32px;
+  color: var(--color-text-base);
+}
+
+/* Навигация */
+.nav {
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm);
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: var(--color-text-subdued);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+
+.navItem:hover {
+  color: var(--color-text-base);
+}
+
+.navItem.active {
+  color: var(--color-text-base);
+}
+
+.navItem svg {
+  font-size: 24px;
+}
+
+/* Библиотека */
+.library {
+  flex: 1;
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.libraryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+}
+
+.libraryTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  color: var(--color-text-subdued);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  transition: color var(--transition-fast);
+}
+
+.libraryTitle:hover,
+.libraryTitle.active {
+  color: var(--color-text-base);
+}
+
+.libraryTitle svg {
+  font-size: 24px;
+}
+
+.addButton {
+  background: transparent;
+  border: none;
+  color: var(--color-text-subdued);
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.addButton:hover {
+  color: var(--color-text-base);
+  background: var(--color-bg-highlight);
+}
+
+.addButton svg {
+  font-size: 24px;
+}
+
+/* Контент библиотеки */
+.libraryContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 var(--spacing-sm) var(--spacing-sm);
+}
+
+/* Промпт для логина */
+.loginPrompt {
+  background: var(--color-bg-highlight);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  text-align: center;
+}
+
+.loginPrompt p {
+  color: var(--color-text-base);
+  font-size: 14px;
+  margin: 0 0 var(--spacing-md) 0;
+}
+
+.loginPrompt button {
+  background: var(--color-text-base);
+  color: var(--color-bg-base);
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.loginPrompt button:hover {
+  transform: scale(1.05);
+}
+
+/* Пустая библиотека */
+.emptyLibrary {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.emptyLibrary p {
+  color: var(--color-text-subdued);
+  margin: 0 0 var(--spacing-md) 0;
+}
+
+.emptyLibrary button {
+  background: var(--color-text-base);
+  color: var(--color-bg-base);
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.emptyLibrary button:hover {
+  transform: scale(1.05);
+}
+
+.loadingPlaylists {
+  text-align: center;
+  padding: var(--spacing-lg);
+  color: var(--color-text-subdued);
+}
+
+/* Плейлисты */
+.playlists {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.playlistItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.playlistItem:hover {
+  background: var(--color-bg-highlight);
+}
+
+.likedSongsIcon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #450af5, #c4efd9);
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+}
+
+.playlistCover {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-xs);
+  object-fit: cover;
+}
+
+.playlistInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.playlistName {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-base);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playlistMeta {
+  font-size: 12px;
+  color: var(--color-text-subdued);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,72 @@
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: #121212;
+  border-radius: 12px;
+  padding: 48px 36px;
+  text-align: center;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 8px 0;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #a7a7a7;
+  margin: 0 0 32px 0;
+  line-height: 1.5;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.loginBtn {
+  width: 100%;
+  height: 48px;
+  background: #1ed760;
+  color: #000;
+  border: none;
+  border-radius: 500px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.loginBtn:hover {
+  transform: scale(1.02);
+  background: #1fdf64;
+}
+
+.loginBtn:active {
+  transform: scale(0.98);
+}
+
+.registerBtn {
+  width: 100%;
+  height: 48px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 500px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.registerBtn:hover {
+  transform: scale(1.02);
+  border-color: #fff;
+}
+
+.registerBtn:active {
+  transform: scale(0.98);
+}

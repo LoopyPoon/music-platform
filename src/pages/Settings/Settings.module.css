@@ -1,0 +1,379 @@
+.settings {
+  min-height: 100%;
+  background: var(--color-bg-base);
+}
+
+/* ============ HEADER ============ */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--color-bg-elevated);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.backButton {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  border: none;
+  color: var(--color-text-base);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast);
+}
+
+.backButton:hover {
+  background: var(--color-bg-highlight);
+}
+
+.backButton svg {
+  font-size: 20px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* ============ CONTENT ============ */
+.content {
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-xl);
+  max-width: 800px;
+}
+
+/* ============ SECTION ============ */
+.section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.sectionTitle {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-subdued);
+  margin-bottom: var(--spacing-md);
+  padding: 0 var(--spacing-md);
+}
+
+/* ============ SETTING ITEM ============ */
+.settingItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.settingItem:hover {
+  background: var(--color-bg-highlight);
+}
+
+.settingIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-highlight);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.settingIcon svg {
+  font-size: 20px;
+  color: var(--color-text-base);
+}
+
+.settingInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settingLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-base);
+}
+
+.settingDescription {
+  font-size: 14px;
+  color: var(--color-text-subdued);
+}
+
+.settingArrow {
+  color: var(--color-text-subdued);
+  font-size: 20px;
+  transition: transform var(--transition-fast);
+}
+
+.settingArrow.rotated {
+  transform: rotate(90deg);
+}
+
+/* ============ SETTING OPTIONS ============ */
+.settingOptions {
+  margin-left: 56px;
+  margin-bottom: var(--spacing-sm);
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.optionItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.optionItem:hover {
+  background: var(--color-bg-highlight);
+}
+
+.optionItem.selected {
+  background: rgba(29, 185, 84, 0.1);
+}
+
+.optionInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.optionLabel {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.optionDescription {
+  font-size: 12px;
+  color: var(--color-text-subdued);
+}
+
+.optionCheck {
+  color: var(--color-primary);
+  font-size: 20px;
+}
+
+/* ============ TOGGLE ============ */
+.toggle {
+  position: relative;
+  width: 48px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggleSlider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: var(--color-bg-highlight);
+  border-radius: 24px;
+  transition: background var(--transition-fast);
+}
+
+.toggleSlider::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: var(--color-text-base);
+  border-radius: 50%;
+  transition: transform var(--transition-fast);
+}
+
+.toggle input:checked + .toggleSlider {
+  background: var(--color-primary);
+}
+
+.toggle input:checked + .toggleSlider::before {
+  transform: translateX(24px);
+}
+
+/* ============ SLIDER ============ */
+.slider {
+  width: 120px;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-bg-highlight);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-text-base);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-text-base);
+  cursor: pointer;
+  border: none;
+}
+
+/* ============ THEME SELECTOR ============ */
+.themeSelector {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+}
+
+.themeOption {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-elevated);
+  border: 2px solid transparent;
+  color: var(--color-text-subdued);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.themeOption:hover {
+  background: var(--color-bg-highlight);
+  color: var(--color-text-base);
+}
+
+.themeOption.active {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.themeOption svg {
+  font-size: 24px;
+}
+
+.themeOption span {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ============ LOGOUT BUTTON ============ */
+.logoutButton {
+  width: 100%;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--color-text-negative);
+  color: var(--color-text-negative);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.logoutButton:hover {
+  background: var(--color-text-negative);
+  color: var(--color-text-base);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+  .header {
+    padding: var(--spacing-md);
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .content {
+    padding: var(--spacing-sm) var(--spacing-md) var(--spacing-lg);
+  }
+
+  .settingOptions {
+    margin-left: 0;
+  }
+
+  .slider {
+    width: 100px;
+  }
+}
+
+@media (max-width: 576px) {
+  .settingItem {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .settingIcon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .settingLabel {
+    font-size: 14px;
+  }
+
+  .settingDescription {
+    font-size: 12px;
+  }
+
+  .themeSelector {
+    flex-direction: column;
+  }
+
+  .themeOption {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .slider {
+    width: 80px;
+  }
+
+  .toggle {
+    width: 44px;
+    height: 22px;
+  }
+
+  .toggleSlider::before {
+    height: 16px;
+    width: 16px;
+  }
+
+  .toggle input:checked + .toggleSlider::before {
+    transform: translateX(22px);
+  }
+}

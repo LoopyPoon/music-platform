@@ -1,0 +1,259 @@
+.queue {
+  min-height: 100%;
+  background: var(--color-bg-base);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--color-bg-elevated);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.backButton {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  border: none;
+  color: var(--color-text-base);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast);
+}
+
+.backButton:hover {
+  background: var(--color-bg-highlight);
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.content {
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-xl);
+  max-width: 800px;
+}
+
+.section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.sectionTitle {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-subdued);
+  margin-bottom: var(--spacing-md);
+}
+
+/* Current Track */
+.currentTrack {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-md);
+}
+
+.trackCover {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-highlight);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.trackCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #333, #1a1a1a);
+}
+
+.trackInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trackTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-base);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trackArtist {
+  font-size: 14px;
+  color: var(--color-text-subdued);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playPauseButton {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.playPauseButton:hover {
+  transform: scale(1.05);
+  background: var(--color-primary-hover);
+}
+
+.playPauseButton svg {
+  font-size: 20px;
+  color: #000;
+}
+
+/* Track List */
+.trackList {
+  display: flex;
+  flex-direction: column;
+}
+
+.trackRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.trackRow:hover {
+  background: var(--color-bg-highlight);
+}
+
+.trackRow:hover .removeButton {
+  opacity: 1;
+}
+
+.trackRow.played {
+  opacity: 0.6;
+}
+
+.dragHandle {
+  color: var(--color-text-subdued);
+  cursor: grab;
+  display: flex;
+  align-items: center;
+}
+
+.dragHandle svg {
+  font-size: 20px;
+}
+
+.trackCoverSmall {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-highlight);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.trackDuration {
+  font-size: 14px;
+  color: var(--color-text-subdued);
+  min-width: 40px;
+  text-align: right;
+}
+
+.removeButton {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  border: none;
+  color: var(--color-text-subdued);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all var(--transition-fast);
+}
+
+.removeButton:hover {
+  color: var(--color-text-base);
+  background: var(--color-bg-elevated);
+}
+
+.emptyText {
+  color: var(--color-text-subdued);
+  padding: var(--spacing-lg);
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content {
+    padding: var(--spacing-sm) var(--spacing-md) var(--spacing-lg);
+  }
+
+  .trackCover {
+    width: 56px;
+    height: 56px;
+  }
+
+  .dragHandle {
+    display: none;
+  }
+
+  .removeButton {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 576px) {
+  .header {
+    padding: var(--spacing-md);
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .trackCover {
+    width: 48px;
+    height: 48px;
+  }
+
+  .trackTitle {
+    font-size: 14px;
+  }
+
+  .trackArtist {
+    font-size: 12px;
+  }
+}

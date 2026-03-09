@@ -1,0 +1,817 @@
+.playlist {
+  min-height: 100%;
+  background: #000;
+  color: #fff;
+}
+
+/* ============ HERO HEADER ============ */
+.header {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.backButton {
+  display: none;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: background 0.2s;
+}
+
+.backButton:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.heroBackground {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a1a3e 0%, #2d1b4e 40%, #0d1117 100%);
+}
+
+.heroGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, rgba(0, 0, 0, 0.6) 65%, #000 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 32px;
+  padding: 0 var(--spacing-xl) var(--spacing-lg);
+}
+
+.cover {
+  width: 220px;
+  height: 220px;
+  border-radius: 4px;
+  background: #1a1a1a;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2a2a4a, #1a1a2e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.coverEditOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+  cursor: pointer;
+  font-size: 28px;
+  color: #fff;
+}
+
+.cover:hover .coverEditOverlay {
+  opacity: 1;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.type {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.title {
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff;
+  word-break: break-word;
+  transition: color 0.2s;
+}
+
+.title:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.description {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  font-style: italic;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.owner {
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+}
+
+.owner:hover {
+  text-decoration: underline;
+}
+
+.dot {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.stats {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============ EDIT FORM ============ */
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 500px;
+}
+
+.editTitleInput {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  outline: none;
+}
+
+.editTitleInput:focus {
+  border-color: #1db954;
+}
+
+.editDescInput {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  resize: none;
+}
+
+.editDescInput:focus {
+  border-color: #1db954;
+}
+
+.editActions {
+  display: flex;
+  gap: 8px;
+}
+
+.editSaveBtn {
+  padding: 8px 24px;
+  border-radius: 100px;
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.editSaveBtn:hover {
+  transform: scale(1.03);
+}
+
+.editCancelBtn {
+  padding: 8px 24px;
+  border-radius: 100px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+}
+
+.editCancelBtn:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============ CONTROLS ============ */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px var(--spacing-xl);
+}
+
+.playButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 32px;
+  border-radius: 100px;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  color: #000;
+  transition: all 0.2s;
+}
+
+.playButton:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 24px rgba(255, 255, 255, 0.15);
+}
+
+.playButton:active {
+  transform: scale(0.98);
+}
+
+.playButton svg {
+  font-size: 20px;
+}
+
+.shuffleButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 32px;
+  border-radius: 100px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.shuffleButton:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.shuffleButton svg {
+  font-size: 20px;
+}
+
+/* Menu */
+.menuWrapper {
+  position: relative;
+}
+
+.moreButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.5);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.moreButton:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.moreButton svg {
+  font-size: 22px;
+}
+
+.menuBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+}
+
+.menu {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  background: #282828;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  min-width: 200px;
+  padding: 4px 0;
+  z-index: 100;
+}
+
+.menuItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.menuItem:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.menuItem svg {
+  font-size: 18px;
+}
+
+.menuItemDanger {
+  color: #e74c3c;
+}
+
+.menuItemDanger:hover {
+  background: rgba(231, 76, 60, 0.1);
+}
+
+/* ============ TRACKS TABLE ============ */
+.tracksSection {
+  padding: 0 var(--spacing-xl) var(--spacing-xl);
+}
+
+.tracksHeader {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr 1fr 60px 100px;
+  gap: 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.trackList {
+  display: flex;
+  flex-direction: column;
+}
+
+.trackRow {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr 1fr 60px 100px;
+  gap: 16px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+  align-items: center;
+}
+
+.trackRow:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.trackRow:hover .number {
+  display: none;
+}
+
+.trackRow:hover .playIcon {
+  display: flex;
+}
+
+.trackRow:hover .likeButton,
+.trackRow:hover .addButton,
+.trackRow:hover .removeButton {
+  opacity: 1;
+}
+
+.trackRow.playing .trackTitle {
+  color: #1db954;
+}
+
+.trackNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.playIcon {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.playIcon svg {
+  font-size: 16px;
+}
+
+.trackInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.trackCover {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background: #1a1a1a;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.trackCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trackCoverPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #222, #111);
+}
+
+.trackDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.trackTitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.15s;
+}
+
+.explicit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #000;
+  font-size: 9px;
+  font-weight: 700;
+  margin-right: 6px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.trackArtist {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.trackArtist:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.trackAlbum {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.trackAlbum:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.trackDate {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+}
+
+.trackDuration {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Track Actions */
+.trackActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.likeButton {
+  opacity: 0;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.likeButton:hover {
+  color: #fff;
+}
+
+.likeButton.liked {
+  opacity: 1;
+  color: #1db954;
+}
+
+.likeButton svg {
+  font-size: 16px;
+}
+
+.addButton {
+  opacity: 0;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.5);
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.addButton:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+.removeButton {
+  opacity: 0;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.removeButton:hover {
+  color: #e74c3c;
+}
+
+.removeButton svg {
+  font-size: 15px;
+}
+
+/* Empty */
+.emptyTracks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 0;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 16px;
+}
+
+.emptyHint {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.25);
+  margin-top: 8px;
+}
+
+/* Loading / Error */
+.loading,
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 16px;
+}
+
+/* ============ RESPONSIVE ============ */
+.hideOnMobile {
+  display: flex;
+}
+
+.hideOnTablet {
+  display: flex;
+}
+
+@media (max-width: 1100px) {
+  .tracksHeader,
+  .trackRow {
+    grid-template-columns: 48px 1fr 1fr 60px 100px;
+  }
+
+  .hideOnTablet {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .tracksHeader,
+  .trackRow {
+    grid-template-columns: 48px 1fr 60px 100px;
+  }
+
+  .hideOnMobile {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    min-height: auto;
+    padding-top: 48px;
+  }
+
+  .backButton {
+    display: flex;
+  }
+
+  .heroContent {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 16px 24px;
+    gap: 20px;
+  }
+
+  .cover {
+    width: 180px;
+    height: 180px;
+  }
+
+  .info {
+    align-items: center;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .meta {
+    justify-content: center;
+  }
+
+  .controls {
+    justify-content: center;
+    padding: 16px;
+    flex-wrap: wrap;
+  }
+
+  .tracksSection {
+    padding: 0 16px 16px;
+  }
+
+  .tracksHeader {
+    display: none;
+  }
+
+  .trackRow {
+    grid-template-columns: 36px 1fr 50px 80px;
+    gap: 8px;
+  }
+
+  .hideOnMobile,
+  .hideOnTablet {
+    display: none;
+  }
+
+  .likeButton,
+  .addButton,
+  .removeButton {
+    opacity: 1;
+  }
+
+  .trackCover {
+    width: 40px;
+    height: 40px;
+  }
+
+  .editForm {
+    align-items: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .cover {
+    width: 150px;
+    height: 150px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .shuffleButton span {
+    display: none;
+  }
+
+  .trackRow {
+    grid-template-columns: 28px 1fr 46px 70px;
+    gap: 6px;
+  }
+
+  .trackCover {
+    width: 36px;
+    height: 36px;
+  }
+
+  .trackTitle {
+    font-size: 14px;
+  }
+
+  .trackArtist {
+    font-size: 12px;
+  }
+}

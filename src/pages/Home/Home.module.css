@@ -1,0 +1,524 @@
+.home {
+  padding-bottom: 120px;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  gap: 16px;
+  color: #a7a7a7;
+}
+
+.error button {
+  padding: 10px 32px;
+  background: #1ed760;
+  color: #000;
+  border: none;
+  border-radius: 500px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================
+   HERO: Моя Волна
+   ========================================== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.heroGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 30%, #2a1a3e 60%, #1a1a2e 100%);
+  z-index: 0;
+}
+
+/* Animated glow */
+.heroGradient::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(30, 215, 96, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: heroGlow 8s ease-in-out infinite alternate;
+}
+
+.heroGradient::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: 10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(100, 100, 255, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: heroGlow 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes heroGlow {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -20px) scale(1.1); }
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  padding: 0 48px;
+  max-width: 600px;
+}
+
+.heroLabel {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.heroTitle {
+  font-size: 56px;
+  font-weight: 900;
+  color: #fff;
+  margin: 0 0 8px 0;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.heroDescription {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 0 28px 0;
+  font-weight: 400;
+}
+
+.heroPlayBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;
+  background: #1ed760;
+  color: #000;
+  border: none;
+  border-radius: 500px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.heroPlayBtn svg {
+  font-size: 20px;
+}
+
+.heroPlayBtn:hover {
+  transform: scale(1.04);
+  background: #1fdf64;
+}
+
+.heroPlayBtn:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================
+   SECTIONS
+   ========================================== */
+
+.section {
+  margin-bottom: 40px;
+  padding: 0 24px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.sectionTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.sectionControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scrollBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.scrollBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.viewAll {
+  background: transparent;
+  border: none;
+  color: #a7a7a7;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 12px;
+  transition: color 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.viewAll:hover {
+  color: #fff;
+}
+
+/* ==========================================
+   SCROLL ROW (horizontal)
+   ========================================== */
+
+.scrollRow {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+}
+
+/* Hide scrollbar */
+.scrollRow::-webkit-scrollbar {
+  height: 0;
+}
+
+/* ==========================================
+   CARDS (Album / Artist)
+   ========================================== */
+
+.card {
+  flex-shrink: 0;
+  width: 180px;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.cardCover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #282828;
+  margin-bottom: 10px;
+}
+
+.cardCover.round {
+  border-radius: 50%;
+}
+
+.cardCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .cardCover img {
+  transform: scale(1.06);
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover .cardOverlay {
+  opacity: 1;
+}
+
+.cardPlayBtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #1ed760;
+  border: none;
+  color: #000;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transform: scale(0.8);
+  transition: transform 0.3s;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.cardPlayBtn svg {
+  margin-left: 3px;
+}
+
+.card:hover .cardPlayBtn {
+  transform: scale(1);
+}
+
+.cardPlayBtn:hover {
+  transform: scale(1.1) !important;
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 4px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardSubtitle {
+  font-size: 13px;
+  color: #a7a7a7;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   TRACKS GRID (3 columns like TIDAL)
+   ========================================== */
+
+.tracksGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px 24px;
+}
+
+.trackRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.trackRow:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.trackRow:hover .trackPlayBtn {
+  opacity: 1;
+}
+
+.trackLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.trackCover {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #282828;
+}
+
+.trackCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trackInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.trackName {
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trackName.playing {
+  color: #1ed760;
+}
+
+.trackArtist {
+  font-size: 13px;
+  color: #a7a7a7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trackPlayBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.trackPlayBtn svg {
+  margin-left: 2px;
+}
+
+.trackPlayBtn:hover {
+  background: #1ed760;
+  border-color: #1ed760;
+  color: #000;
+}
+
+/* Пустой каталог */
+.emptyState {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--color-text-subdued);
+}
+
+.emptyState h2 {
+  font-size: 24px;
+  color: var(--color-text-base);
+  margin-bottom: 8px;
+}
+
+.emptyState p {
+  font-size: 14px;
+}
+
+/* Плейсхолдер обложки */
+.cardCoverPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #282828, #3e3e3e);
+}
+
+.trackCoverPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #282828, #3e3e3e);
+}
+
+/* Играющий трек */
+.trackNamePlaying {
+  color: #1ed760;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1200px) {
+  .tracksGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 280px;
+  }
+
+  .heroContent {
+    padding: 0 24px;
+  }
+
+  .heroTitle {
+    font-size: 36px;
+  }
+
+  .heroPlayBtn {
+    padding: 12px 28px;
+    font-size: 14px;
+  }
+
+  .section {
+    padding: 0 16px;
+  }
+
+  .card {
+    width: 150px;
+  }
+
+  .tracksGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionTitle {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    height: 240px;
+  }
+
+  .heroTitle {
+    font-size: 28px;
+  }
+
+  .card {
+    width: 130px;
+  }
+}

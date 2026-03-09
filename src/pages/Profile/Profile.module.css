@@ -1,0 +1,504 @@
+.profile {
+  min-height: 100%;
+  background: var(--color-bg-base);
+}
+
+/* ============ HEADER ============ */
+.header {
+  position: relative;
+  background: linear-gradient(180deg, #535353 0%, var(--color-bg-base) 100%);
+  padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+.backButton {
+  display: none;
+  position: absolute;
+  top: var(--spacing-md);
+  left: var(--spacing-md);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.7);
+  border: none;
+  color: var(--color-text-base);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.headerContent {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-lg);
+}
+
+.avatar {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-highlight);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  flex-shrink: 0;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar > svg {
+  font-size: 180px;
+  color: var(--color-text-subdued);
+}
+
+.editAvatarButton {
+  position: absolute;
+  bottom: var(--spacing-sm);
+  right: var(--spacing-sm);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-base);
+  border: none;
+  color: var(--color-text-base);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.avatar:hover .editAvatarButton {
+  opacity: 1;
+}
+
+.editAvatarButton svg {
+  font-size: 18px;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.profileLabel {
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.userName {
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.userStats {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: 14px;
+  color: var(--color-text-subdued);
+}
+
+.dot {
+  opacity: 0.7;
+}
+
+/* ============ ACTIONS ============ */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+}
+
+.editButton {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 500px;
+  border: 1px solid var(--color-text-subdued);
+  background: transparent;
+  color: var(--color-text-base);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.editButton:hover {
+  border-color: var(--color-text-base);
+  transform: scale(1.02);
+}
+
+.settingsButton,
+.logoutButton {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  border: none;
+  color: var(--color-text-subdued);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.settingsButton:hover,
+.logoutButton:hover {
+  color: var(--color-text-base);
+  background: var(--color-bg-highlight);
+}
+
+.settingsButton svg,
+.logoutButton svg {
+  font-size: 22px;
+}
+
+/* ============ TABS ============ */
+.tabs {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: 0 var(--spacing-lg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab {
+  padding: var(--spacing-md) var(--spacing-sm);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-subdued);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.tab:hover {
+  color: var(--color-text-base);
+}
+
+.tabActive {
+  color: var(--color-text-base);
+  border-bottom-color: var(--color-primary);
+}
+
+/* ============ CONTENT ============ */
+.content {
+  padding: var(--spacing-lg);
+}
+
+.section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.sectionTitle {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.sectionLink {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background: transparent;
+  border: none;
+  color: var(--color-text-subdued);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.sectionLink:hover {
+  color: var(--color-text-base);
+}
+
+/* ============ TOP ARTISTS ============ */
+.topArtistsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.topArtistItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.topArtistItem:hover {
+  background: var(--color-bg-highlight);
+}
+
+.topArtistRank {
+  width: 24px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-subdued);
+  text-align: center;
+}
+
+.topArtistAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #333, #1a1a1a);
+}
+
+.topArtistInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.topArtistName {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.topArtistPlays {
+  font-size: 14px;
+  color: var(--color-text-subdued);
+}
+
+/* ============ ACTIVITY ============ */
+.activityList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.activityItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.activityItem:hover {
+  background: var(--color-bg-highlight);
+}
+
+.activityIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-highlight);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-subdued);
+}
+
+.activityIcon svg {
+  font-size: 18px;
+}
+
+.activityInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.activityTitle {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.activitySubtitle {
+  font-size: 12px;
+  color: var(--color-text-subdued);
+}
+
+.activityArrow {
+  color: var(--color-text-subdued);
+}
+
+/* ============ STATS ============ */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.statCard {
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.statValue {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.statLabel {
+  font-size: 14px;
+  color: var(--color-text-subdued);
+}
+
+.emptyText {
+  color: var(--color-text-subdued);
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+/* Добавь перед секцией RESPONSIVE */
+
+/* ============ PLAYLIST ICON ============ */
+.playlistIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-highlight);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-subdued);
+  font-size: 20px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.playlistIcon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Аватар артиста с картинкой */
+.topArtistAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #333, #1a1a1a);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.topArtistAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1200px) {
+  .userName {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .backButton {
+    display: flex;
+  }
+
+  .headerContent {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 40px;
+  }
+
+  .avatar {
+    width: 140px;
+    height: 140px;
+  }
+
+  .avatar > svg {
+    font-size: 140px;
+  }
+
+  .userInfo {
+    align-items: center;
+  }
+
+  .userName {
+    font-size: 36px;
+  }
+
+  .actions {
+    justify-content: center;
+    padding: var(--spacing-md);
+  }
+
+  .tabs {
+    padding: 0 var(--spacing-md);
+    overflow-x: auto;
+  }
+
+  .content {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 576px) {
+  .avatar {
+    width: 120px;
+    height: 120px;
+  }
+
+  .avatar > svg {
+    font-size: 120px;
+  }
+
+  .userName {
+    font-size: 28px;
+  }
+
+  .userStats {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .editButton span {
+    display: none;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .statValue {
+    font-size: 24px;
+  }
+}
