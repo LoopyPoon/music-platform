@@ -1,0 +1,153 @@
+services:
+
+  postgres-auth:
+    image: postgres:16
+    container_name: postgres-auth
+    environment:
+      POSTGRES_DB: authdb
+      POSTGRES_USER: iholin
+      POSTGRES_PASSWORD: 3sotnibaksov
+    ports:
+      - "5433:5432"
+    volumes:
+      - authpg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iholin -d authdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - pm-net
+    restart: unless-stopped
+
+  postgres-catalog:
+    image: postgres:16
+    container_name: postgres-catalog
+    environment:
+      POSTGRES_DB: catalogdb
+      POSTGRES_USER: iholin
+      POSTGRES_PASSWORD: 3sotnibaksov
+    ports:
+      - "5434:5432"
+    volumes:
+      - catalogpg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iholin -d catalogdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - pm-net
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    container_name: pm-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - pm-net
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    container_name: pm-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: iholin
+      MINIO_ROOT_PASSWORD: 3sotnibaksov
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - miniodata:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - pm-net
+    restart: unless-stopped
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: pm-mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - pm-net
+    restart: unless-stopped
+
+  pm-auth-server:
+    build:
+      context: ../pm-auth-service
+      dockerfile: Dockerfile
+    image: pm-auth-server:local
+    container_name: pm-auth-server
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      postgres-auth:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - pm-net
+    restart: unless-stopped
+
+  pm-catalog-service:
+    build:
+      context: ../pm-catalog-service
+      dockerfile: Dockerfile
+    image: pm-catalog-service:local
+    container_name: pm-catalog-service
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      postgres-catalog:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      pm-auth-server:
+        condition: service_started
+    networks:
+      - pm-net
+    restart: unless-stopped
+
+  pm-frontend:
+    build:
+      context: ../music-service
+      dockerfile: Dockerfile
+    image: pm-frontend:local
+    container_name: pm-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - pm-auth-server
+      - pm-catalog-service
+    networks:
+      - pm-net
+    restart: unless-stopped
+
+volumes:
+  authpg:
+  catalogpg:
+  redisdata:
+  miniodata:
+
+networks:
+  pm-net:
+    name: pm-net
