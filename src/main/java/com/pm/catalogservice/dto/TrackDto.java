@@ -2,6 +2,8 @@ package com.pm.catalogservice.dto;
 
 import lombok.*;
 
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -10,6 +12,7 @@ public class TrackDto {
     private Long id;
     private String title;
     private ArtistShortDto artist;
+    private List<ArtistShortDto> featuredArtists;
     private AlbumShortDto album;
     private Integer trackNumber;
     private Integer durationMs;

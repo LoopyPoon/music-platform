@@ -29,6 +29,15 @@ public class Track {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "album_id")
     private Album album;
+
+    @ManyToMany
+    @JoinTable(
+            name = "track_featured_artists",
+            joinColumns = @JoinColumn(name = "track_id"),
+            inverseJoinColumns = @JoinColumn(name = "artist_id")
+    )
+    @Builder.Default
+    private Set<Artist> featuredArtists = new HashSet<>();
     
     @Column(name = "track_number")
     private Integer trackNumber;

@@ -10,6 +10,7 @@ import java.time.LocalDate;
 public class AlbumShortDto {
     private Long id;
     private String title;
+    private ArtistShortDto artist;
     private String coverUrl;
     private LocalDate releaseDate;
     private String albumType;

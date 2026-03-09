@@ -4,7 +4,6 @@ import com.pm.catalogservice.dto.response.HomePageResponse;
 import com.pm.catalogservice.mapper.*;
 import com.pm.catalogservice.repository.*;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,7 +28,7 @@ public class HomeService {
                 .recentPlaylists(playlistMapper.toShortDtoList(
                     playlistRepository.findByOwnerIdOrderByUpdatedAtDesc(userId)))
                 .newReleases(albumMapper.toShortDtoList(
-                    albumRepository.findTop10ByOrderByCreatedAtDesc()))
+                    albumRepository.findNewReleasesWithArtistAndTracks()))
                 .topTracks(trackMapper.toDtoList(
                     trackRepository.findTop50ByOrderByPlayCountDesc().subList(0, 
                         Math.min(10, trackRepository.findTop50ByOrderByPlayCountDesc().size()))))

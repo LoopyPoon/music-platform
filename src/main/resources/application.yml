@@ -2,7 +2,7 @@ spring:
   application:
     name: pm-catalog-service
   profiles:
-    active: local
+    default: local
 
   jpa:
     open-in-view: false
@@ -15,6 +15,12 @@ spring:
   flyway:
     enabled: true
     baseline-on-migrate: true
+    validate-on-migrate: false
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
 
 server:
   port: 8082

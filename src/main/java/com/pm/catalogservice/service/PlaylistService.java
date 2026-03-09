@@ -8,6 +8,8 @@ import com.pm.catalogservice.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+
 import java.util.List;
 
 @Service
@@ -18,6 +20,7 @@ public class PlaylistService {
     private final PlaylistRepository playlistRepository;
     private final TrackRepository trackRepository;
     private final PlaylistMapper playlistMapper;
+    private final MinioService minioService;
     
     public PlaylistDto getPlaylistById(Long id, String userId) {
         Playlist playlist = playlistRepository.findById(id)
@@ -141,6 +144,28 @@ public class PlaylistService {
         }
         
         playlist = playlistRepository.save(playlist);
+        return playlistMapper.toDto(playlist);
+    }
+
+    @Transactional
+    public PlaylistDto uploadCover(Long playlistId, MultipartFile cover, String userId) {
+        Playlist playlist = playlistRepository.findById(playlistId)
+                .orElseThrow(() -> new RuntimeException("Playlist not found: " + playlistId));
+
+        if (!playlist.getOwnerId().equals(userId)) {
+            throw new RuntimeException("Access denied to playlist: " + playlistId);
+        }
+
+        // Удаляем старую обложку
+        if (playlist.getCoverUrl() != null) {
+            minioService.deleteCover(playlist.getCoverUrl());
+        }
+
+        // Загружаем новую
+        String coverUrl = minioService.uploadCover(cover);
+        playlist.setCoverUrl(coverUrl);
+        playlist = playlistRepository.save(playlist);
+
         return playlistMapper.toDto(playlist);
     }
 }

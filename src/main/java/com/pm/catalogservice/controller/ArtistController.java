@@ -1,7 +1,6 @@
 package com.pm.catalogservice.controller;
 
 import com.pm.catalogservice.dto.*;
-import com.pm.catalogservice.dto.response.PageResponse;
 import com.pm.catalogservice.service.ArtistService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

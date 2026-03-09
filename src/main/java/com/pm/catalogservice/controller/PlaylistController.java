@@ -10,6 +10,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
 import java.util.List;
 
 @RestController
@@ -72,5 +74,13 @@ public class PlaylistController {
             @AuthenticationPrincipal Jwt jwt) {
         return ResponseEntity.ok(
             playlistService.removeTrackFromPlaylist(playlistId, trackId, jwt.getSubject()));
+    }
+
+    @PostMapping("/{id}/cover")
+    public ResponseEntity<PlaylistDto> uploadPlaylistCover(
+            @PathVariable Long id,
+            @RequestParam("cover") MultipartFile cover,
+            @AuthenticationPrincipal Jwt jwt) {
+        return ResponseEntity.ok(playlistService.uploadCover(id, cover, jwt.getSubject()));
     }
 }
