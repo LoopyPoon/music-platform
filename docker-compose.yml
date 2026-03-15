@@ -89,7 +89,7 @@ services:
 
   pm-auth-server:
     build:
-      context: ../pm-auth-service
+      context: ./pm-auth-service
       dockerfile: Dockerfile
     image: pm-auth-server:local
     container_name: pm-auth-server
@@ -108,7 +108,7 @@ services:
 
   pm-catalog-service:
     build:
-      context: ../pm-catalog-service
+      context: ./pm-catalog-service
       dockerfile: Dockerfile
     image: pm-catalog-service:local
     container_name: pm-catalog-service
@@ -129,7 +129,7 @@ services:
 
   pm-frontend:
     build:
-      context: ../music-service
+      context: ./pm-frontend
       dockerfile: Dockerfile
     image: pm-frontend:local
     container_name: pm-frontend
