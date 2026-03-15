@@ -1,0 +1,383 @@
+.content {
+  padding: 24px;
+  padding-bottom: 120px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 32px 0;
+}
+
+/* ===== Секции ===== */
+.section {
+  margin-bottom: 40px;
+}
+
+.sectionTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 16px 0;
+}
+
+/* ===== Топ категории ===== */
+.topCategories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.topCategoryCard {
+  position: relative;
+  height: 120px;
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.topCategoryCard:hover {
+  transform: scale(1.02);
+}
+
+.topCategoryTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.topCategoryIcon {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  font-size: 48px;
+  color: rgba(255, 255, 255, 0.3);
+  transform: rotate(-15deg);
+}
+
+/* ===== Сетка категорий ===== */
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.categoryCard {
+  position: relative;
+  aspect-ratio: 1.3;
+  border-radius: 8px;
+  padding: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.categoryCard:hover {
+  transform: scale(1.02);
+}
+
+.categoryTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Поиск: состояния ===== */
+.searchingText {
+  color: #a7a7a7;
+  font-size: 16px;
+  padding: 48px 0;
+  text-align: center;
+}
+
+.noResults {
+  text-align: center;
+  padding: 64px 0;
+}
+
+.noResults p {
+  color: #a7a7a7;
+  font-size: 16px;
+}
+
+/* ===== Результаты поиска ===== */
+.searchResults {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.resultSection {
+  /* секция результатов */
+}
+
+.resultSectionTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 16px 0;
+}
+
+/* Артисты в результатах */
+.artistsRow {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.artistsRow::-webkit-scrollbar {
+  height: 0;
+}
+
+.artistCard {
+  flex-shrink: 0;
+  width: 160px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.artistImage {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: #282828;
+}
+
+.artistImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.artistCard:hover .artistImage img {
+  transform: scale(1.05);
+}
+
+.artistName {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.artistLabel {
+  display: block;
+  font-size: 12px;
+  color: #a7a7a7;
+  margin-top: 2px;
+}
+
+/* Треки в результатах */
+.tracksList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trackItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.trackItem:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.trackItem:hover .trackPlayBtn {
+  opacity: 1;
+}
+
+.trackCover {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: #282828;
+}
+
+.trackInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trackName {
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trackArtist {
+  font-size: 13px;
+  color: #a7a7a7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trackPlayBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.trackPlayBtn svg {
+  margin-left: 2px;
+}
+
+.trackPlayBtn:hover {
+  background: #1ed760;
+  border-color: #1ed760;
+  color: #000;
+}
+
+/* Альбомы в результатах */
+.albumsRow {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.albumsRow::-webkit-scrollbar {
+  height: 0;
+}
+
+.albumCard {
+  flex-shrink: 0;
+  width: 160px;
+  cursor: pointer;
+}
+
+.albumImage {
+  width: 160px;
+  height: 160px;
+  border-radius: 8px;
+  object-fit: cover;
+  margin-bottom: 8px;
+  background: #282828;
+  transition: transform 0.3s;
+}
+
+.albumCard:hover .albumImage {
+  transform: scale(1.03);
+}
+
+.albumTitle {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.albumArtist {
+  display: block;
+  font-size: 12px;
+  color: #a7a7a7;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .content {
+    padding: 16px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .topCategories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .topCategoryCard {
+    height: 100px;
+  }
+
+  .categoriesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .artistImage {
+    width: 120px;
+    height: 120px;
+  }
+
+  .artistCard {
+    width: 120px;
+  }
+
+  /* Играющий трек в результатах */
+.trackItemPlaying {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.trackNamePlaying {
+  color: #1ed760 !important;
+}
+
+.trackItem .trackPlayBtn {
+  opacity: 0;
+}
+
+.trackItem:hover .trackPlayBtn,
+.trackItemPlaying .trackPlayBtn {
+  opacity: 1;
+}
+
+/* Обложка жанра в категории */
+.categoryImage {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 80px;
+  height: 80px;
+  border-radius: 4px;
+  object-fit: cover;
+  transform: rotate(25deg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+}

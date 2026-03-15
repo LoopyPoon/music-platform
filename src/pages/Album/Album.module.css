@@ -1,0 +1,565 @@
+.album {
+  min-height: 100%;
+  background: #000;
+  color: #fff;
+}
+
+/* ============ HERO HEADER ============ */
+.header {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.backButton {
+  display: none;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: background 0.2s;
+}
+
+.backButton:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.heroBackground {
+  position: absolute;
+  inset: 0;
+}
+
+.heroBackground img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: blur(40px) brightness(0.4) saturate(1.3);
+  transform: scale(1.2);
+}
+
+.heroPlaceholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0d1117 0%, #1a1a2e 40%, #2d1b4e 100%);
+}
+
+.heroGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 20%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.85) 75%,
+    #000 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 32px;
+  padding: 0 var(--spacing-xl) var(--spacing-lg);
+}
+
+.cover {
+  width: 220px;
+  height: 220px;
+  border-radius: 4px;
+  background: #1a1a1a;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #3d2c1f, #1a1a1a);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.type {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.title {
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff;
+  word-break: break-word;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.artistLink {
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.artistLink:hover {
+  text-decoration: underline;
+}
+
+.dot {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.year,
+.stats {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============ CONTROLS ============ */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px var(--spacing-xl);
+}
+
+.playButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 32px;
+  border-radius: 100px;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  color: #000;
+  transition: all 0.2s;
+}
+
+.playButton:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 24px rgba(255, 255, 255, 0.15);
+}
+
+.playButton:active {
+  transform: scale(0.98);
+}
+
+.playButton svg {
+  font-size: 20px;
+}
+
+.shuffleButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 32px;
+  border-radius: 100px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.shuffleButton:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.shuffleButton svg {
+  font-size: 20px;
+}
+
+.moreButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.5);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.moreButton:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.moreButton svg {
+  font-size: 22px;
+}
+
+/* ============ TRACKS TABLE ============ */
+.tracksSection {
+  padding: 0 var(--spacing-xl) var(--spacing-lg);
+}
+
+.tracksHeader {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr 60px 80px;
+  gap: 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.trackList {
+  display: flex;
+  flex-direction: column;
+}
+
+.trackRow {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr 60px 80px;
+  gap: 16px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+  align-items: center;
+}
+
+.trackRow:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.trackRow:hover .number {
+  display: none;
+}
+
+.trackRow:hover .playIcon {
+  display: flex;
+}
+
+.trackRow:hover .likeButton,
+.trackRow:hover .addButton {
+  opacity: 1;
+}
+
+.trackRow.playing .trackTitle {
+  color: #1db954;
+}
+
+/* Track number */
+.trackNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.playIcon {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.playIcon svg {
+  font-size: 16px;
+}
+
+/* Track title */
+.trackTitleCell {
+  min-width: 0;
+}
+
+.trackTitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.explicit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #000;
+  font-size: 9px;
+  font-weight: 700;
+  margin-right: 6px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* Track artist */
+.trackArtistCell {
+  min-width: 0;
+}
+
+.trackArtist {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.trackArtist:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Duration */
+.trackDuration {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  text-align: right;
+}
+
+/* Actions: like + add */
+.trackActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.likeButton {
+  opacity: 0;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.likeButton:hover {
+  color: #fff;
+}
+
+.likeButton.liked {
+  opacity: 1;
+  color: #1db954;
+}
+
+.likeButton svg {
+  font-size: 18px;
+}
+
+.addButton {
+  opacity: 0;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.5);
+  width: 26px;
+  height: 26px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.addButton:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/* Copyright */
+.copyright {
+  padding: 32px var(--spacing-xl);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+  line-height: 1.6;
+}
+
+/* Loading / Error */
+.loading,
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 16px;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1200px) {
+  .tracksHeader {
+    grid-template-columns: 48px 1fr 60px 80px;
+  }
+
+  .trackRow {
+    grid-template-columns: 48px 1fr 60px 80px;
+  }
+
+  .trackArtistCell,
+  .tracksHeader span:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    min-height: auto;
+    padding-top: 48px;
+  }
+
+  .backButton {
+    display: flex;
+  }
+
+  .heroContent {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 16px 24px;
+    gap: 20px;
+  }
+
+  .cover {
+    width: 200px;
+    height: 200px;
+  }
+
+  .info {
+    align-items: center;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .meta {
+    justify-content: center;
+  }
+
+  .controls {
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .tracksSection {
+    padding: 0 16px 16px;
+  }
+
+  .tracksHeader {
+    display: none;
+  }
+
+  .trackRow {
+    grid-template-columns: 36px 1fr 50px 60px;
+    gap: 12px;
+  }
+
+  .trackArtistCell {
+    display: none;
+  }
+
+  .likeButton,
+  .addButton {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 576px) {
+  .cover {
+    width: 160px;
+    height: 160px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .trackTitle {
+    font-size: 14px;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .shuffleButton span {
+    display: none;
+  }
+
+  .trackRow {
+    grid-template-columns: 28px 1fr 46px 56px;
+    gap: 8px;
+  }
+}

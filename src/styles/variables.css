@@ -1,0 +1,74 @@
+:root {
+  /* Colors */
+  --color-bg-base: #121212;
+  --color-bg-elevated: #181818;
+  --color-bg-highlight: #282828;
+  --color-bg-press: #000;
+  
+  --color-text-base: #fff;
+  --color-text-subdued: #b3b3b3;
+  --color-text-negative: #f15e6c;
+  
+  --color-primary: #1db954;
+  --color-primary-hover: #1ed760;
+  
+  --color-border: #282828;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 50%;
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.2s ease;
+  --transition-slow: 0.3s ease;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  
+  /* Layout */
+  --sidebar-width: 300px;
+  --sidebar-collapsed-width: 72px;
+  --player-height: 90px;
+  --header-height: 64px;
+  
+  /* Z-index */
+  --z-sidebar: 100;
+  --z-header: 200;
+  --z-player: 300;
+  --z-modal: 400;
+  --z-tooltip: 500;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 72px;
+    --player-height: 70px;
+  }
+}
+
+@media (max-width: 576px) {
+  :root {
+    --sidebar-width: 0px;
+    --player-height: 64px;
+  }
+}
